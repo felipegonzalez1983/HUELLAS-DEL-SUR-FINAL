@@ -1,1 +1,985 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Huellas del Sur | MongoDB Academy</title><link rel="stylesheet" href="style.css"></head><body><aside><div class="brand">🐾 Huellas del Sur<small> MONGODB ACADEMY · EP3</small></div><nav id="nav"></nav><footer>DUOC UC · BDY1103<br>Proyecto académico</footer></aside><main><header><div><small>VETERINARIA / PANEL ACADÉMICO</small><h1 id="heading">Resumen general</h1></div><span id="status">Conectando…</span></header><section id="view"></section></main><script type="module" src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Huellas del Sur | EFT</title>
+
+<style>
+:root{
+  --bg:#08111f;
+  --panel:#101c31;
+  --panel-2:#13233c;
+  --sidebar:#0b1729;
+  --line:#26364d;
+  --text:#e8eef7;
+  --muted:#9fb0c6;
+  --teal:#2dd4bf;
+  --teal-2:#14b8a6;
+  --green:#22c55e;
+  --red:#ef4444;
+  --red-2:#dc2626;
+  --orange:#f59e0b;
+  --shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  min-height:100vh;
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:290px 1fr;
+  min-height:100vh;
+}
+
+aside{
+  background:linear-gradient(180deg,#0a1526 0%, #0d1b30 100%);
+  border-right:1px solid var(--line);
+  padding:18px 14px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow:auto;
+}
+
+main{
+  padding:24px;
+  min-width:0;
+}
+
+.logo-box{
+  padding:14px 12px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:rgba(255,255,255,.02);
+  box-shadow:var(--shadow);
+  margin-bottom:16px;
+}
+
+.logo-box h2{
+  margin:0;
+  font-size:20px;
+  color:var(--teal);
+}
+
+.logo-box p{
+  margin:8px 0 0;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.menu{
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#d8e2ef;
+  text-align:left;
+  padding:11px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:13px;
+  margin:4px 0;
+  transition:.2s ease;
+}
+
+.menu:hover{
+  background:#12304a;
+  color:#b7fff3;
+}
+
+.menu.activo{
+  background:linear-gradient(90deg,#104e4a 0%, #0e6b63 100%);
+  color:#ecfffb;
+  font-weight:600;
+}
+
+.top-link{
+  text-decoration:none;
+  display:block;
+}
+
+.grupo-toggle{
+  width:100%;
+  background:#10223a;
+  color:#f1f5f9;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 14px;
+  text-align:left;
+  cursor:pointer;
+  margin:12px 0 8px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.grupo-toggle:hover{
+  background:#133050;
+}
+
+.grupo-label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.flecha{
+  transition:transform .2s ease;
+  color:var(--muted);
+}
+
+.grupo-toggle.abierto .flecha{
+  transform:rotate(180deg);
+}
+
+.grupo-contenido{
+  overflow:hidden;
+  max-height:1200px;
+  transition:max-height .25s ease;
+  margin-bottom:6px;
+}
+
+.grupo-contenido.cerrado{
+  max-height:0;
+}
+
+.badge-logo{
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  font-size:12px;
+  color:white;
+  box-shadow:var(--shadow);
+  flex:0 0 auto;
+}
+
+.oracle-badge{
+  background:linear-gradient(135deg,#ff5a5a 0%, #b70d0d 100%);
+  border:1px solid rgba(255,255,255,.15);
+}
+
+.mongo-badge{
+  background:linear-gradient(135deg,#16a34a 0%, #0f6c33 100%);
+  border:1px solid rgba(255,255,255,.15);
+}
+
+.section-mini{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+  color:var(--muted);
+  margin:14px 8px 6px;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:24px;
+}
+
+header h1{
+  margin:0 0 8px;
+  font-size:30px;
+}
+
+.subtitulo{
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.etiqueta{
+  padding:10px 14px;
+  border:1px solid #125f58;
+  color:#9cf5e9;
+  border-radius:999px;
+  font-size:12px;
+  background:rgba(20,184,166,.08);
+}
+
+.tarjetas{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+  gap:16px;
+  margin-bottom:18px;
+}
+
+.tarjeta, .panel{
+  background:linear-gradient(180deg,var(--panel) 0%, var(--panel-2) 100%);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+
+.tarjeta h3{
+  margin:0;
+  font-size:14px;
+  color:var(--muted);
+}
+
+.numero{
+  font-size:38px;
+  font-weight:700;
+  margin:10px 0;
+}
+
+.oracle-text{ color:#ff8b8b; }
+.mongo-text{ color:#67e28f; }
+.ok{ color:#67e28f; }
+.error{ color:#ff8b8b; }
+
+.panel{
+  margin-bottom:18px;
+}
+
+.panel h2{
+  margin:0 0 12px;
+}
+
+.panel p{
+  color:var(--muted);
+  line-height:1.65;
+  margin:0 0 12px;
+}
+
+.controles{
+  display:flex;
+  gap:12px;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  margin-top:16px;
+}
+
+.campo{
+  flex:1;
+  min-width:170px;
+}
+
+label{
+  display:block;
+  margin-bottom:7px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+input, select{
+  width:100%;
+  background:#081321;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px;
+  font-size:14px;
+}
+
+.accion{
+  border:0;
+  padding:12px 18px;
+  border-radius:10px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#0f766e 0%, #14b8a6 100%);
+  color:white;
+  font-size:14px;
+  font-weight:600;
+}
+
+.accion:hover{
+  filter:brightness(1.08);
+}
+
+.secundario{
+  background:linear-gradient(135deg,#334155 0%, #475569 100%) !important;
+}
+
+pre{
+  background:#050c17;
+  border:1px solid var(--line);
+  color:#a7f3d0;
+  padding:16px;
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow:auto;
+  max-height:460px;
+}
+
+.tabla-contenedor{
+  overflow:auto;
+  max-height:420px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:14px;
+  font-size:13px;
+}
+
+th,td{
+  padding:10px 12px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  vertical-align:top;
+}
+
+th{
+  background:#17283f;
+  color:#9ff8eb;
+  position:sticky;
+  top:0;
+}
+
+tr:hover td{
+  background:#112238;
+}
+
+iframe{
+  width:100%;
+  height:85vh;
+  min-height:650px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:white;
+}
+
+footer{
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  padding:18px 10px 10px;
+}
+
+[hidden]{
+  display:none !important;
+}
+
+@media (max-width: 960px){
+  .layout{
+    grid-template-columns:1fr;
+  }
+
+  aside{
+    position:relative;
+    height:auto;
+  }
+
+  main{
+    padding:16px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <aside>
+
+    <div class="logo-box">
+      <h2>🐾 HUELLAS DEL SUR</h2>
+      <p>
+        Sistema académico integrado<br>
+        Oracle PL/SQL + MongoDB Atlas
+      </p>
+    </div>
+
+    <div class="section-mini">Principal</div>
+
+    <button class="menu activo" onclick="inicio(this)">▦ Panel de control</button>
+
+    <button class="grupo-toggle abierto" id="toggle-oracle" onclick="toggleGrupo('oracle')">
+      <span class="grupo-label">
+        <span class="badge-logo oracle-badge">O</span>
+        Oracle PL/SQL
+      </span>
+      <span class="flecha">▼</span>
+    </button>
+
+    <div class="grupo-contenido" id="grupo-oracle">
+      <button class="menu" onclick="abrir('record', this)">RECORD</button>
+      <button class="menu" onclick="abrir('varray', this)">VARRAY</button>
+      <button class="menu" onclick="abrir('cursor', this)">Cursor sin parámetros</button>
+      <button class="menu" onclick="abrir('cursorParametro', this)">Cursor con parámetros</button>
+      <button class="menu" onclick="abrir('loops', this)">Loops anidados</button>
+      <button class="menu" onclick="abrir('excepcionOracle', this)">Excepción Oracle</button>
+      <button class="menu" onclick="abrir('excepcionUsuario', this)">Excepción personalizada</button>
+      <button class="menu" onclick="abrir('funcion', this)">Función sin parámetros</button>
+      <button class="menu" onclick="abrir('funcionParametro', this)">Función con parámetros</button>
+      <button class="menu" onclick="abrir('procedimiento', this)">Procedimiento sin parámetros</button>
+      <button class="menu" onclick="abrir('procedimientoParametro', this)">Procedimiento con parámetros</button>
+      <button class="menu" onclick="abrir('package', this)">Package veterinaria</button>
+      <button class="menu" onclick="abrir('triggerFila', this)">Trigger de fila</button>
+      <button class="menu" onclick="abrir('triggerSentencia', this)">Trigger de sentencia</button>
+      <button class="menu" onclick="abrir('objetos', this)">Objetos PL/SQL</button>
+      <button class="menu" onclick="abrir('triggers', this)">Triggers registrados</button>
+      <button class="menu" onclick="abrir('auditoriaMascotas', this)">Auditoría mascotas</button>
+      <button class="menu" onclick="abrir('auditoriaAtenciones', this)">Auditoría atenciones</button>
+    </div>
+
+    <button class="grupo-toggle abierto" id="toggle-mongo" onclick="toggleGrupo('mongo')">
+      <span class="grupo-label">
+        <span class="badge-logo mongo-badge">M</span>
+        MongoDB Atlas
+      </span>
+      <span class="flecha">▼</span>
+    </button>
+
+    <div class="grupo-contenido" id="grupo-mongo">
+      <button class="menu" onclick="abrir('mongo', this)">Colecciones y documentos</button>
+      <button class="menu" onclick="abrir('lookup', this)">Relación de documentos</button>
+      <button class="menu" onclick="abrir('historial', this)">Datos embebidos</button>
+      <button class="menu" onclick="abrir('aggregate', this)">Agregaciones</button>
+    </div>
+
+    <div class="section-mini">Apoyo</div>
+    <button class="menu" onclick="abrirAcademy(this)">MongoDB Academy y presentación</button>
+
+    <footer>
+      DUOC UC · BDY1103<br>
+      Examen Final Transversal
+    </footer>
+
+  <div class="section-mini">Examen final</div>
+<button class="menu" onclick="abrirEFT(this)">&#9654; Presentaci&oacute;n Examen Final</button>
+</aside>
+
+  <main>
+    <header>
+      <div>
+        <h1 id="titulo">Panel de control</h1>
+        <div class="subtitulo">Examen Final Transversal · BDY1103</div>
+      </div>
+      <div class="etiqueta">Oracle + MongoDB conectados</div>
+    </header>
+
+    <section id="dashboard">
+      <div class="tarjetas">
+        <div class="tarjeta">
+          <h3>Oracle Database</h3>
+          <div class="numero oracle-text" id="totalOracle">—</div>
+          <div>Atenciones registradas</div>
+          <p id="estadoOracle">Comprobando conexión...</p>
+        </div>
+
+        <div class="tarjeta">
+          <h3>MongoDB Atlas</h3>
+          <div class="numero mongo-text" id="totalMongo">—</div>
+          <div>Clientes registrados</div>
+          <p id="estadoMongo">Comprobando conexión...</p>
+        </div>
+
+        <div class="tarjeta">
+          <h3>Modelo NoSQL</h3>
+          <div class="numero">4</div>
+          <div>Colecciones del modelo</div>
+        </div>
+
+        <div class="tarjeta">
+          <h3>Motores</h3>
+          <div class="numero">2</div>
+          <div>Oracle + MongoDB</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Bienvenido a Huellas del Sur</h2>
+        <p>
+          Esta plataforma integra Oracle Database, programación PL/SQL
+          y MongoDB Atlas mediante Node.js y Express, permitiendo demostrar
+          los contenidos del semestre en una sola interfaz.
+        </p>
+        <button class="accion" onclick="cargarEstado()">Actualizar conexiones</button>
+      </div>
+
+      <div class="panel">
+        <h2>Arquitectura del sistema</h2>
+        <pre>INTERFAZ WEB
+   |
+   v
+NODE.JS + EXPRESS
+   |
+   +----------------------+
+   |                      |
+   v                      v
+ORACLE DATABASE      MONGODB ATLAS
+PL/SQL               Documentos JSON
+Funciones            Colecciones
+Procedimientos       Referencias
+Packages             Datos embebidos
+Triggers             Agregaciones</pre>
+      </div>
+    </section>
+
+    <section id="laboratorio" hidden>
+      <div class="panel">
+        <h2 id="nombrePrueba"></h2>
+        <p id="descripcion"></p>
+
+        <div class="controles">
+          <div class="campo" id="campoParametro">
+            <label id="labelParametro" for="parametro"></label>
+            <input id="parametro" type="number" />
+          </div>
+
+          <button id="btnEjecutar" class="accion" onclick="ejecutar()">▶ Ejecutar prueba</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Operación ejecutada</h2>
+        <pre id="codigo"></pre>
+      </div>
+
+      <div class="panel">
+        <h2>Resultado de la base de datos</h2>
+        <p id="estadoResultado">Presiona ejecutar para consultar.</p>
+        <div id="tabla" class="tabla-contenedor"></div>
+        <pre id="resultado">Sin resultados</pre>
+        <button class="accion secundario" onclick="copiarResultado()">Copiar JSON</button>
+      </div>
+    </section>
+
+    <section id="academy" hidden>
+      <div class="panel">
+        <h2>MongoDB Academy</h2>
+        <p>
+          Aquí queda integrada tu aplicación anterior con laboratorio MongoDB,
+          presentación EP3, mapa conceptual y demostración CRUD.
+        </p>
+      </div>
+
+      <iframe
+        id="academy-frame"
+        title="MongoDB Academy"
+        loading="lazy">
+      </iframe>
+    </section>
+  <section id="eft-presentation" hidden>
+  <iframe id="eft-frame" title="Presentaci&oacute;n Examen Final" allowfullscreen style="width:100%;height:calc(100vh - 135px);min-height:480px;border:1px solid #334155;border-radius:14px;background:#0b1423"></iframe>
+</section>
+</main>
+</div>
+
+<script>
+const pruebas = {
+  record: {
+    titulo: 'RECORD',
+    descripcion: 'Agrupa los atributos de una mascota en un registro compuesto.',
+    ruta: '/api/oracle/record/',
+    parametro: 'ID de mascota',
+    valor: 3001,
+    codigo: 'TYPE tipo_mascota IS RECORD (...);'
+  },
+  varray: {
+    titulo: 'VARRAY',
+    descripcion: 'Almacena hasta cinco servicios en una colección de tamaño máximo definido.',
+    ruta: '/api/oracle/varray',
+    codigo: 'TYPE tipo_servicios IS VARRAY(5) OF ...;'
+  },
+  cursor: {
+    titulo: 'Cursor sin parámetros',
+    descripcion: 'Recorre los registros de mascotas utilizando un cursor explícito.',
+    ruta: '/api/oracle/cursor',
+    codigo: 'CURSOR c_mascotas IS SELECT ... FROM MASCOTA;'
+  },
+  cursorParametro: {
+    titulo: 'Cursor con parámetros',
+    descripcion: 'Consulta las atenciones de una mascota determinada.',
+    ruta: '/api/oracle/cursor/',
+    parametro: 'ID de mascota',
+    valor: 3001,
+    codigo: 'CURSOR c_atenciones(p_id NUMBER) IS SELECT ...;'
+  },
+  loops: {
+    titulo: 'Loops anidados',
+    descripcion: 'Recorre clientes, sus mascotas y las atenciones asociadas.',
+    ruta: '/api/oracle/loops',
+    codigo: 'FOR c IN c_clientes LOOP\n  FOR m IN c_mascotas(c.cliente_id) LOOP\n    FOR a IN c_atenciones(m.mascota_id) LOOP\n      DBMS_OUTPUT.PUT_LINE(...);\n    END LOOP;\n  END LOOP;\nEND LOOP;'
+  },
+  excepcionOracle: {
+    titulo: 'Excepción predefinida Oracle',
+    descripcion: 'Controla NO_DATA_FOUND cuando una mascota no existe.',
+    ruta: '/api/oracle/excepcion/oracle/',
+    parametro: 'ID de mascota',
+    valor: 999999,
+    codigo: 'EXCEPTION\n  WHEN NO_DATA_FOUND THEN\n    DBMS_OUTPUT.PUT_LINE(...);'
+  },
+  excepcionUsuario: {
+    titulo: 'Excepción personalizada',
+    descripcion: 'Controla un precio menor o igual a cero.',
+    ruta: '/api/oracle/excepcion/usuario/',
+    parametro: 'Precio de prueba',
+    valor: -5000,
+    codigo: 'e_precio_invalido EXCEPTION;\nRAISE e_precio_invalido;'
+  },
+  funcion: {
+    titulo: 'Función sin parámetros',
+    descripcion: 'Devuelve la cantidad total de atenciones.',
+    ruta: '/api/oracle/total-atenciones',
+    codigo: 'SELECT FN_TOTAL_ATENCIONES AS TOTAL FROM DUAL;'
+  },
+  funcionParametro: {
+    titulo: 'Función con parámetros',
+    descripcion: 'Calcula el valor total de una atención veterinaria.',
+    ruta: '/api/oracle/total-atencion/',
+    parametro: 'ID de atención',
+    valor: 21,
+    codigo: 'SELECT FN_TOTAL_ATENCION(:id) AS TOTAL FROM DUAL;'
+  },
+  procedimiento: {
+    titulo: 'Procedimiento sin parámetros',
+    descripcion: 'Genera un listado de las atenciones veterinarias.',
+    ruta: '/api/oracle/procedimiento/atenciones',
+    codigo: 'BEGIN\n  SP_LISTAR_ATENCIONES;\nEND;'
+  },
+  procedimientoParametro: {
+    titulo: 'Procedimiento con parámetros',
+    descripcion: 'Genera las atenciones de una mascota específica.',
+    ruta: '/api/oracle/procedimiento/mascota/',
+    parametro: 'ID de mascota',
+    valor: 3001,
+    codigo: 'BEGIN\n  SP_ATENCIONES_MASCOTA(:id);\nEND;'
+  },
+  package: {
+    titulo: 'Package PKG_VETERINARIA',
+    descripcion: 'Ejecuta el procedimiento del package que reutiliza la función de cálculo.',
+    ruta: '/api/oracle/package/total/',
+    parametro: 'ID de atención',
+    valor: 21,
+    codigo: 'BEGIN\n  PKG_VETERINARIA.MOSTRAR_TOTAL_ATENCION(:id);\nEND;'
+  },
+  triggerFila: {
+    titulo: 'Trigger a nivel de fila',
+    descripcion: 'Modifica temporalmente una mascota y recupera la auditoría. La prueba utiliza ROLLBACK.',
+    ruta: '/api/oracle/triggers/fila/',
+    parametro: 'ID de mascota',
+    valor: 3001,
+    metodo: 'POST',
+    codigo: 'UPDATE MASCOTA\nSET NOMBRE = :nuevo\nWHERE MASCOTA_ID = :id;\n\nROLLBACK;'
+  },
+  triggerSentencia: {
+    titulo: 'Trigger a nivel de sentencia',
+    descripcion: 'Demuestra que el trigger se ejecuta incluso cuando UPDATE afecta cero filas.',
+    ruta: '/api/oracle/triggers/sentencia',
+    metodo: 'POST',
+    codigo: 'UPDATE ATENCION\nSET DIAGNOSTICO = DIAGNOSTICO\nWHERE 1 = 0;\n\nROLLBACK;'
+  },
+  objetos: {
+    titulo: 'Objetos PL/SQL',
+    descripcion: 'Consulta los objetos almacenados y su estado en Oracle.',
+    ruta: '/api/oracle/objetos',
+    codigo: 'SELECT OBJECT_NAME, OBJECT_TYPE, STATUS FROM USER_OBJECTS;'
+  },
+  triggers: {
+    titulo: 'Triggers registrados',
+    descripcion: 'Consulta los triggers y su estado de habilitación.',
+    ruta: '/api/oracle/triggers',
+    codigo: 'SELECT TRIGGER_NAME, TRIGGER_TYPE, STATUS FROM USER_TRIGGERS;'
+  },
+  auditoriaMascotas: {
+    titulo: 'Auditoría de mascotas',
+    descripcion: 'Consulta los cambios de nombre registrados.',
+    ruta: '/api/oracle/auditoria/mascotas',
+    codigo: 'SELECT * FROM CAMBIOS_MASCOTA;'
+  },
+  auditoriaAtenciones: {
+    titulo: 'Auditoría de atenciones',
+    descripcion: 'Consulta las operaciones registradas en la auditoría.',
+    ruta: '/api/oracle/auditoria/atenciones',
+    codigo: 'SELECT * FROM AUDITORIA_ATENCION;'
+  },
+  mongo: {
+    titulo: 'Colecciones MongoDB',
+    descripcion: 'Recupera los documentos de las cuatro colecciones desde MongoDB Atlas.',
+    ruta: '/api/data',
+    codigo: 'db.clientes.find({})\ndb.mascotas.find({})\ndb.servicios.find({})\ndb.atenciones.find({})'
+  },
+  lookup: {
+    titulo: 'Referencias y relaciones',
+    descripcion: 'Relaciona mascotas con sus propietarios mediante $lookup.',
+    ruta: '/api/query/duenos',
+    codigo: 'db.mascotas.aggregate([{ $lookup: { from: "clientes", localField: "cliente_id", foreignField: "_id", as: "dueno" } }])'
+  },
+  historial: {
+    titulo: 'Documentos embebidos',
+    descripcion: 'Procesa los servicios almacenados dentro de las atenciones.',
+    ruta: '/api/query/historial',
+    codigo: 'db.atenciones.aggregate([{ $unwind: "$servicios" }, ... ])'
+  },
+  aggregate: {
+    titulo: 'Agregaciones MongoDB',
+    descripcion: 'Calcula el total acumulado y la cantidad de atenciones.',
+    ruta: '/api/query/total',
+    codigo: 'db.atenciones.aggregate([{ $group: { _id: null, total: { $sum: "$total" }, cantidad: { $sum: 1 } } }])'
+  }
+};
+
+let pruebaActual = null;
+let solicitudActual = 0;
+
+const $ = id => document.getElementById(id);
+
+function toggleGrupo(nombre){
+  const cont = $('grupo-' + nombre);
+  const btn = $('toggle-' + nombre);
+  cont.classList.toggle('cerrado');
+  btn.classList.toggle('abierto');
+}
+
+function marcarMenu(boton){
+  document.querySelectorAll('.menu').forEach(b => b.classList.remove('activo'));
+  if (boton) boton.classList.add('activo');
+}
+
+function inicio(boton){
+  solicitudActual++;
+  pruebaActual = null;
+
+  marcarMenu(boton);
+
+  $('dashboard').hidden = false;
+  $('laboratorio').hidden = true;
+  $('academy').hidden = true;
+
+  $('titulo').textContent = 'Panel de control';
+
+  cargarEstado();
+  window.scrollTo(0,0);
+}
+
+function abrir(nombre, boton){
+  solicitudActual++;
+  pruebaActual = pruebas[nombre];
+
+  marcarMenu(boton);
+
+  $('dashboard').hidden = true;
+  $('laboratorio').hidden = false;
+  $('academy').hidden = true;
+
+  $('titulo').textContent = pruebaActual.titulo;
+  $('nombrePrueba').textContent = pruebaActual.titulo;
+  $('descripcion').textContent = pruebaActual.descripcion;
+  $('codigo').textContent = 'Referencia de la operación:\n\n' + pruebaActual.codigo;
+  $('resultado').textContent = 'Sin resultados';
+  $('tabla').replaceChildren();
+  $('estadoResultado').textContent = 'Presiona ejecutar para consultar.';
+  $('estadoResultado').className = '';
+  $('campoParametro').hidden = !pruebaActual.parametro;
+  $('labelParametro').textContent = pruebaActual.parametro || '';
+  $('parametro').value = pruebaActual.valor ?? '';
+  $('btnEjecutar').disabled = false;
+
+  window.scrollTo(0,0);
+}
+
+function abrirAcademy(boton){
+  solicitudActual++;
+  pruebaActual = null;
+
+  marcarMenu(boton);
+
+  $('dashboard').hidden = true;
+  $('laboratorio').hidden = true;
+  $('academy').hidden = false;
+  $('titulo').textContent = 'MongoDB Academy';
+
+  const frame = $('academy-frame');
+  if (!frame.getAttribute('src')){
+    frame.src = '/presentacion.html';
+  }
+
+  window.scrollTo(0,0);
+}
+
+async function cargarEstado(){
+  try{
+    const respuesta = await fetch('/api/estado');
+    if(!respuesta.ok) throw new Error('API no disponible');
+
+    const datos = await respuesta.json();
+
+    $('totalOracle').textContent = datos.oracle.atenciones ?? '—';
+    $('totalMongo').textContent = datos.mongodb.clientes ?? '—';
+
+    mostrarConexion('estadoOracle', datos.oracle.conectado);
+    mostrarConexion('estadoMongo', datos.mongodb.conectado);
+  }catch(error){
+    $('totalOracle').textContent = '—';
+    $('totalMongo').textContent = '—';
+    mostrarConexion('estadoOracle', false);
+    mostrarConexion('estadoMongo', false);
+  }
+}
+
+function mostrarConexion(id, conectado){
+  $(id).textContent = conectado ? '● Conectado' : '● No disponible';
+  $(id).className = conectado ? 'ok' : 'error';
+}
+
+async function ejecutar(){
+  if (!pruebaActual) return;
+
+  const prueba = pruebaActual;
+  const solicitud = ++solicitudActual;
+  let ruta = prueba.ruta;
+
+  if (prueba.parametro){
+    const valor = $('parametro').value;
+    if (valor.trim() === ''){
+      $('estadoResultado').textContent = 'Debes ingresar un parámetro.';
+      $('estadoResultado').className = 'error';
+      return;
+    }
+    ruta += encodeURIComponent(valor);
+  }
+
+  $('btnEjecutar').disabled = true;
+  $('tabla').replaceChildren();
+  $('estadoResultado').className = '';
+  $('estadoResultado').textContent = 'Ejecutando consulta...';
+  $('resultado').textContent = 'Procesando...';
+
+  try{
+    const respuesta = await fetch(ruta, {
+      method: prueba.metodo || 'GET'
+    });
+
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok){
+      throw new Error(datos.error || 'Error de la API');
+    }
+
+    if (solicitud !== solicitudActual) return;
+
+    const correcto = datos.ejecutado !== false;
+
+    $('estadoResultado').textContent = correcto
+      ? '✓ Respuesta recibida correctamente'
+      : 'La prueba no generó la auditoría esperada';
+
+    $('estadoResultado').className = correcto ? 'ok' : 'error';
+    $('resultado').textContent = JSON.stringify(datos, null, 2);
+
+    mostrarTabla(datos);
+  }catch(error){
+    if (solicitud !== solicitudActual) return;
+
+    $('estadoResultado').textContent = 'Error al ejecutar la prueba';
+    $('estadoResultado').className = 'error';
+    $('resultado').textContent = error.message;
+  }finally{
+    if (solicitud === solicitudActual){
+      $('btnEjecutar').disabled = false;
+    }
+  }
+}
+
+function mostrarTabla(datos){
+  const contenedor = $('tabla');
+  contenedor.replaceChildren();
+
+  if (Array.isArray(datos.mensajes)){
+    crearTabla(
+      datos.mensajes.map((mensaje, i) => ({
+        linea: i + 1,
+        resultado: mensaje
+      })),
+      contenedor
+    );
+  } else if (Array.isArray(datos)){
+    crearTabla(datos, contenedor);
+  } else if (Array.isArray(datos.auditoria)){
+    crearTabla(datos.auditoria, contenedor);
+  } else if (datos && typeof datos === 'object'){
+    Object.entries(datos).forEach(([nombre, filas]) => {
+      if (!Array.isArray(filas)) return;
+      const titulo = document.createElement('h3');
+      titulo.textContent = nombre;
+      contenedor.appendChild(titulo);
+      crearTabla(filas, contenedor);
+    });
+  }
+}
+
+function crearTabla(filas, contenedor){
+  if (!filas.length) return;
+
+  const columnas = [...new Set(filas.flatMap(fila => Object.keys(fila)))];
+  const tabla = document.createElement('table');
+  const thead = tabla.createTHead().insertRow();
+
+  columnas.forEach(columna => {
+    const th = document.createElement('th');
+    th.textContent = columna;
+    thead.appendChild(th);
+  });
+
+  const tbody = tabla.createTBody();
+
+  filas.forEach(fila => {
+    const tr = tbody.insertRow();
+    columnas.forEach(columna => {
+      const td = tr.insertCell();
+      const valor = fila[columna];
+      td.textContent =
+        valor !== null && typeof valor === 'object'
+          ? JSON.stringify(valor)
+          : String(valor ?? '');
+    });
+  });
+
+  contenedor.appendChild(tabla);
+}
+
+async function copiarResultado(){
+  try{
+    await navigator.clipboard.writeText($('resultado').textContent);
+    alert('Resultado copiado');
+  }catch(error){
+    alert('Copia manualmente el JSON.');
+  }
+}
+
+cargarEstado();
+</script>
+
+<script>
+function abrirEFT(boton){
+  solicitudActual++; pruebaActual=null; marcarMenu(boton);
+  for(const id of ['dashboard','laboratorio','academy']) document.getElementById(id).hidden=true;
+  document.getElementById('eft-presentation').hidden=false;
+  document.getElementById('titulo').textContent='Presentaci\u00f3n Examen Final';
+  const f=document.getElementById('eft-frame'); if(!f.getAttribute('src')) f.src='/exposicion-eft.html';
+  window.scrollTo(0,0);
+}
+const eftInicio=inicio, eftAbrir=abrir, eftAcademy=abrirAcademy;
+inicio=function(...args){document.getElementById('eft-presentation').hidden=true;return eftInicio(...args)};
+abrir=function(...args){document.getElementById('eft-presentation').hidden=true;return eftAbrir(...args)};
+abrirAcademy=function(...args){document.getElementById('eft-presentation').hidden=true;return eftAcademy(...args)};
+</script>
+</body>
+</html>
