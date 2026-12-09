@@ -1,0 +1,17 @@
+import 'dotenv/config';
+import express from 'express';
+import { MongoClient } from 'mongodb';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const app=express(), root=path.dirname(fileURLToPath(import.meta.url));
+const names=['clientes','mascotas','servicios','atenciones'];
+const uri=process.env.MONGODB_URI;
+const client=uri?new MongoClient(uri,{serverSelectionTimeoutMS:5000}):null;
+const db=client?.db(process.env.DB_NAME||'veterinaria_ep3');
+const lookup={$lookup:{from:'clientes',localField:'cliente_id',foreignField:'_id',as:'dueno'}};
+const queries={duenos:()=>db.collection('mascotas').aggregate([lookup]).toArray(),perros:()=>db.collection('mascotas').find({especie:/^perro$/i}).toArray(),caras:()=>db.collection('atenciones').find({total:{$gt:40000}}).toArray(),precios:()=>db.collection('servicios').find({},{projection:{nombre:1,precio:1}}).toArray(),total:()=>db.collection('atenciones').aggregate([{$group:{_id:null,total:{$sum:'$total'},cantidad:{$sum:1}}}]).toArray(),historial:()=>db.collection('atenciones').aggregate([{$unwind:'$servicios'},{$lookup:{from:'servicios',localField:'servicios.servicio_id',foreignField:'_id',as:'catalogo'}},{$project:{mascota_id:1,fecha:1,servicio:'$servicios.nombre',precio_historico:'$servicios.precio',precio_actual:{$arrayElemAt:['$catalogo.precio',0]}}}]).toArray()};
+const route=fn=>async(req,res)=>{res.set('Cache-Control','no-store');try{if(!db)throw Error('Sin URI');await client.connect();res.json(await fn(req));}catch(e){console.error('MongoDB:',e.name);res.status(503).json({error:'No se pudo consultar Atlas. Revisa .env, usuario y Network Access.'});}};
+app.get('/api/data',route(async()=>Object.fromEntries(await Promise.all(names.map(async n=>[n,await db.collection(n).find({}).toArray()])))));
+app.get('/api/query/:id',(req,res,next)=>{if(!Object.hasOwn(queries,req.params.id))return res.status(404).json({error:'Consulta no disponible'});return route(()=>queries[req.params.id]())(req,res,next);});
+app.use(express.static(path.join(root,'public')));
+app.listen(process.env.PORT||3000,()=>console.log('Huellas del Sur: http://localhost:'+(process.env.PORT||3000)));
