@@ -746,11 +746,11 @@ app.use(
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, '127.0.0.1', () => {
+if (!process.env.VERCEL) {
+    app.listen(PORT, '127.0.0.1', () => {
+        console.log('VETERINARIA HUELLAS DEL SUR - EFT');
+        console.log('http://localhost:' + PORT);
+    });
+}
 
-    console.log('====================================');
-    console.log(' VETERINARIA HUELLAS DEL SUR - EFT');
-    console.log(' Oracle PL/SQL + MongoDB Atlas');
-    console.log(' http://localhost:' + PORT);
-    console.log('====================================');
-});
+export default app;
